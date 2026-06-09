@@ -26,3 +26,7 @@ dist
 *.tmp
 .env.local
 /docs/progress/
+
+# Bun is not used in this project: ignore stray lockfiles
+bun.lock
+bun.lockb
