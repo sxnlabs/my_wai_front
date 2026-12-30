@@ -25,3 +25,4 @@ dist
 *.Zone.Identifier
 *.tmp
 .env.local
+/docs/progress/

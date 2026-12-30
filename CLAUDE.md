@@ -75,3 +75,8 @@ The project uses mise for environment management:
 - **Responsive design**: Mobile-first approach with custom breakpoints
 - **Rails-ready**: Configurable asset prefix for seamless Rails integration
 - **Static deployment ready**: Supports Netlify, Vercel, and traditional hosting
+<!-- trunk:begin -->
+## trunk workflow
+
+This repository is a **trunk** repository: no pull requests, no `@codex review`, no push to `main` by hand. A finished change goes through the local gate (`trunk gate ci`, `trunk gate codescene`, a review, a change record in `docs/changes/`) and lands with `trunk land`; anything that needs a go from Nathan is pushed as `hold/<slug>` only. Read `~/Workspace/SXN-Labs/trunk/docs/AGENTS.md` (or run `trunk help agents`) for the full sequence, the `--json` contract and the exit codes; `docs/progress/` is generated, never edit it.
+<!-- trunk:end -->
