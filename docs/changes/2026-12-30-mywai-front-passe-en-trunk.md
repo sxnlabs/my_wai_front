@@ -2,6 +2,7 @@
 - Date : 2026-12-30
 - Auteur : Nathan
 - SHA de base : 446519f
+- Risque : ordinaire (outillage CI, dépendances de build, deux corrections de lint)
 - Relu par : claude reviewer
 - Statut: landed
 
