@@ -2,7 +2,6 @@
 - Date : 2026-12-30
 - Auteur : Nathan
 - SHA de base : 446519f
-- Risque : ordinaire (outillage CI et documentation, aucun code du site)
 - Relu par : claude reviewer
 - Statut: landed
 
@@ -12,7 +11,12 @@ Vague 3 du passage de tous les projets hors Manda en trunk (`~/Workspace/SXN-Lab
 
 ## Ce qui change (et ce qui disparaît)
 
-- `bin/ci` : `npm ci`, `npm run lint`, puis `npm run build` (le build de production que lance Vercel). Le dépôt n'avait aucune CI : rien ne disparaît.
+- `bin/ci` : `npm ci`, `npm run lint`, `npm run build` (le build de production que lance Vercel), puis `npm run test:deployment` (les pages statiques et fichiers de configuration de `dist/` existent et référencent les assets). Le dépôt n'avait aucune CI : rien ne disparaît.
+- `npm ci` cassait sur `main` : vite 8 (#12) contre les peers de `@vitejs/plugin-react-swc` 3.11 (vite ^4 à ^7) et de `lovable-tagger` 1.1.13 (vite < 8). Les plages passent à `^4.3.3` et `^1.3.10`, qui acceptent vite 8, et le lockfile suit.
+- ESLint échouait sur `main` (4 erreurs) :
+  - `src/components/Footer.tsx` : les deux `@ts-ignore` autour de `window.Sddan.cmp.displayUI()` deviennent un accès typé, au même comportement ;
+  - `tailwind.config.ts` : les `require()` des plugins deviennent des `import`. Le CSS produit est identique octet pour octet.
+- `bun.lockb` retiré et `bun.lock` / `bun.lockb` ignorés : le projet utilise npm. C'est le commit de la branche locale `chore/remove-bun-lock` (juin 2026), jamais poussée.
 - `.node-version` : `22.16.0`, le Node de MyWai (Rails). Le dépôt n'en épinglait aucun.
 - `CLAUDE.md` : paragraphe trunk partagé (`docs/agents-snippet.md` de trunk), ajouté à la fin sans rien retirer. `AGENTS.md`, nouveau, renvoie à `CLAUDE.md` et porte le même paragraphe.
 - `.gitignore` : `/docs/progress/`.
@@ -21,6 +25,7 @@ Vague 3 du passage de tous les projets hors Manda en trunk (`~/Workspace/SXN-Lab
 ## Décisions prises
 
 - Deploy : Vercel déploie `main` en production à chaque push (intégration GitHub de Vercel, environnement `Production`), donc `trunk deploy` n'a rien à lancer après un land. Les previews de branche disparaissent avec les PR.
+- Le build change (plugin React SWC 4, Footer) : avant le land, un deploy de preview Vercel de la branche est vérifié.
 - Dépôt public : seul ce que Nathan atterrit passe par la porte de la VM, jamais une PR externe.
 
 ## Review

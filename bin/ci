@@ -1,10 +1,11 @@
 #!/bin/bash
 # The trunk gate (`trunk gate ci`) runs this in the VM `ci` of the Mac server, with the Node of
-# .node-version: locked install, ESLint, then the production build Vercel runs (vite build and the
-# static pages). Vercel deploys main on its own after the land.
+# .node-version: locked install, ESLint, the production build Vercel runs (vite build and the static
+# pages), then the check of the built pages. Vercel deploys main on its own after the land.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 npm ci --no-audit --no-fund
 npm run lint
 npm run build
+npm run test:deployment

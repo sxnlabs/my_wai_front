@@ -103,11 +103,8 @@ const Footer = () => {
                   href="#"
                   onClick={(e) => {
                     e.preventDefault();
-                    // @ts-ignore
-                    if (typeof window !== 'undefined' && window.Sddan?.cmp?.displayUI) {
-                      // @ts-ignore
-                      window.Sddan.cmp.displayUI();
-                    }
+                    const sddan = (window as Window & { Sddan?: { cmp?: { displayUI?: () => void } } }).Sddan;
+                    sddan?.cmp?.displayUI?.();
                   }}
                   className="text-muted-foreground hover:text-mywai transition-colors"
                 >
