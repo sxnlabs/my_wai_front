@@ -3,7 +3,7 @@
 - Auteur : Nathan
 - SHA de base : 446519fbd0c8b2cd911b69a62d7af823992a9585
 - Risque : à risque (quatre montées de version majeure, dont le routeur, sur un site en production)
-- Relu par : claude reviewer
+- Relu par : claude reviewer; codex
 - Statut: landed
 
 ## Pourquoi
@@ -46,12 +46,14 @@ Ce changement s'appuie sur `2026-12-30-mywai-front-passe-en-trunk`, qui répare 
 
 ## Décisions prises
 
-- Majeures acceptées, sous condition : tests et build verts, et rendu inchangé. Vérification faite : le build de prod a été servi par `vite preview`, avec et sans ce changement, puis chargé dans Chromium headless. Le texte rendu est identique sur `/`, `/cgu`, `/mentions-legales`, `/entreprise`, `/blogues`, un article (`/blogue/cadeau-ideal-40-ans`), `/?lng=en` et une route inconnue (404).
+- Majeures acceptées, sous condition : tests et build verts, et rendu inchangé. Vérification faite : le build de prod a été servi par `vite preview`, avec et sans ce changement, puis chargé dans Chromium headless. Le texte rendu est identique sur `/`, `/cgu`, `/mentions-legales`, `/entreprise`, `/blogues`, un article (`/blogue/cadeau-ideal-40-ans`), `/?lng=en` et une route inconnue (404). La navigation au clic (liste du blogue vers un article, lien CGU du pied de page, retour arrière) donne les mêmes pages, sans erreur JavaScript.
 - Deploy : Vercel déploie `main` au land.
 
 ## Review
 | Source | Constat | Sort | Preuve |
 |--------|---------|------|--------|
+| claude reviewer | Copies vulnérables, majeures contre `src/` (routes absolues, options i18next 26 et http-backend 4 non utilisées), zod et `@hookform/resolvers` inutilisés, sources, Node 22.16, liste d'alertes | sans défaut | `semver.satisfies` sur chaque entrée du lockfile ; `npm ls --all` sans erreur ; DOM avant et après identiques au `data-discover` de react-router 7 près ; navigation au clic non couverte par le premier smoke, ajoutée ensuite (playwright-core, avant et après : mêmes pages, 0 erreur) |
+| codex | Régressions d'exécution, copies vulnérables, sources | sans défaut | 512 couples nom/version confrontés aux avis GitHub : 0 ; 514 archives du registre npm avec intégrité ; traductions FR/EN/ES et chargement des chemins inchangés |
 
 ## Porte
 CI et CodeScene : lignes `Gate-CI` et `Gate-CodeScene` du commit atterri. Après le changement, aucune copie du lockfile n'est dans la plage vulnérable d'une des 69 alertes (contrôle `semver` copie par copie). `npm run lint`, `npm run build` et `npm run test:deployment` passent.
