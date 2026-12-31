@@ -16,7 +16,7 @@ Vague 3 du passage de tous les projets hors Manda en trunk (`~/Workspace/SXN-Lab
 - `npm ci` cassait sur `main` : vite 8 (#12) contre les peers de `@vitejs/plugin-react-swc` 3.11 (vite ^4 à ^7) et de `lovable-tagger` 1.1.13 (vite < 8). Les plages passent à `^4.3.3` et `^1.3.10`, qui acceptent vite 8, et le lockfile suit.
 - ESLint échouait sur `main` (4 erreurs) :
   - `src/components/Footer.tsx` : les deux `@ts-ignore` autour de `window.Sddan.cmp.displayUI()` deviennent un accès typé, au même comportement ;
-  - `tailwind.config.ts` : les `require()` des plugins deviennent des `import`. Le CSS produit est identique octet pour octet.
+  - `tailwind.config.ts` : les `require()` des plugins deviennent des `import`. Le CSS produit est identique octet pour octet (build avant et après ce changement, mêmes dépendances).
 - `bun.lockb` retiré et `bun.lock` / `bun.lockb` ignorés : le projet utilise npm. C'est le commit de la branche locale `chore/remove-bun-lock` (juin 2026), jamais poussée.
 - `.node-version` : `22.16.0`, le Node de MyWai (Rails). Le dépôt n'en épinglait aucun.
 - `CLAUDE.md` : paragraphe trunk partagé (`docs/agents-snippet.md` de trunk), ajouté à la fin sans rien retirer. `AGENTS.md`, nouveau, renvoie à `CLAUDE.md` et porte le même paragraphe.
@@ -32,6 +32,7 @@ Vague 3 du passage de tous les projets hors Manda en trunk (`~/Workspace/SXN-Lab
 ## Review
 | Source | Constat | Sort | Preuve |
 |--------|---------|------|--------|
+| claude reviewer | Footer (garde retirée, displayUI absent), plugin React SWC 4 et `vite.config.ts`, engines sous Node 22.16, sources du lockfile, `bin/ci`, fidélité de la trace | sans défaut | `onClick` ne tourne que dans le navigateur, chaînage optionnel à chaque niveau ; `react()` sans options ; aucun `engines.node` du lock ne refuse 22.16.0 ; `npm ci --engine-strict` passe ; lint 0 erreur ; `test:deployment` passe |
 
 ## Porte
 Les trailers du commit atterri (`Gate-CI`, `Gate-CodeScene`) donnent les lignes exactes.
